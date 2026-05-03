@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Билет 16. Схема 1. Виды манёвра подразделениями</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { font-family: 'Arial', 'Helvetica', sans-serif; color: #111; }
+  .schema { width: 1200px; height: 600px; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<div class="schema">
+<svg width="1200" height="600" viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/>
+    </marker>
+    <marker id="arr-thick" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="600" y="38" font-size="24" font-weight="700" text-anchor="middle">Виды манёвра подразделениями</text>
+
+  <!-- Enemy rectangle (top) -->
+  <rect x="380" y="118" width="440" height="56" fill="#fdecea" stroke="#b3261e" stroke-width="2.5"/>
+  <text x="600" y="153" font-size="22" font-weight="700" text-anchor="middle" fill="#b3261e" letter-spacing="2">ПРОТИВНИК</text>
+
+  <!-- Own troops (bottom) -->
+  <rect x="500" y="478" width="200" height="44" fill="#e6f0ff" stroke="#1a4fb8" stroke-width="2.5"/>
+  <text x="600" y="506" font-size="16" font-weight="700" text-anchor="middle" fill="#1a4fb8" letter-spacing="1">СВОИ ВОЙСКА</text>
+
+  <!-- Frontal fire arrows (centered) -->
+  <g stroke="#111" stroke-width="2" fill="none">
+    <line x1="540" y1="475" x2="540" y2="184" marker-end="url(#arr)"/>
+    <line x1="575" y1="475" x2="575" y2="184" marker-end="url(#arr)"/>
+    <line x1="610" y1="475" x2="610" y2="184" marker-end="url(#arr)"/>
+    <line x1="645" y1="475" x2="645" y2="184" marker-end="url(#arr)"/>
+    <line x1="680" y1="475" x2="680" y2="184" marker-end="url(#arr)"/>
+  </g>
+  <text x="730" y="345" font-size="15" font-weight="600" text-anchor="start" fill="#111">огневое поражение</text>
+  <text x="730" y="365" font-size="15" font-weight="600" text-anchor="start" fill="#111">с фронта</text>
+
+  <!-- Left ОХВАТ: curves from own left side around to the LEFT flank of enemy -->
+  <path d="M 500 490 C 240 480, 170 360, 220 230 C 260 150, 330 145, 378 148"
+        stroke="#111" stroke-width="2.5" fill="none" marker-end="url(#arr-thick)"/>
+  <text x="170" y="305" font-size="17" font-weight="700" text-anchor="middle">ОХВАТ</text>
+  <text x="170" y="328" font-size="14" text-anchor="middle" fill="#444">(во фланг)</text>
+
+  <!-- Right ОХВАТ: symmetric -->
+  <path d="M 700 490 C 960 480, 1030 360, 980 230 C 940 150, 870 145, 822 148"
+        stroke="#111" stroke-width="2.5" fill="none" marker-end="url(#arr-thick)"/>
+  <text x="1030" y="305" font-size="17" font-weight="700" text-anchor="middle">ОХВАТ</text>
+  <text x="1030" y="328" font-size="14" text-anchor="middle" fill="#444">(во фланг)</text>
+
+  <!-- ОБХОД: deep arc going far around and ending in the rear (top edge) of enemy -->
+  <path d="M 555 478 C 60 420, 40 40, 600 50 L 600 115"
+        stroke="#111" stroke-width="3" fill="none" stroke-dasharray="12 6" marker-end="url(#arr-thick)"/>
+  <text x="600" y="78" font-size="18" font-weight="700" text-anchor="middle">ОБХОД (в тыл противнику)</text>
+
+  <!-- Legend -->
+  <g font-size="13" fill="#444">
+    <rect x="20" y="555" width="22" height="10" fill="#fdecea" stroke="#b3261e" stroke-width="1.5"/>
+    <text x="50" y="565">— противник</text>
+    <rect x="170" y="555" width="22" height="10" fill="#e6f0ff" stroke="#1a4fb8" stroke-width="1.5"/>
+    <text x="200" y="565">— свои войска</text>
+    <line x1="330" y1="560" x2="362" y2="560" stroke="#111" stroke-width="3" stroke-dasharray="8 4"/>
+    <text x="370" y="565">— обход (глубокий манёвр в тыл)</text>
+    <line x1="640" y1="560" x2="672" y2="560" stroke="#111" stroke-width="2.5"/>
+    <text x="680" y="565">— охват (во фланг)</text>
+  </g>
+</svg>
+</div>
+</body>
+</html>

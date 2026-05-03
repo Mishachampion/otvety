@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Билет 16. Схема 2. Виды манёвра огнём</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { font-family: 'Arial', 'Helvetica', sans-serif; color: #111; }
+  .schema { width: 1200px; height: 600px; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<div class="schema">
+<svg width="1200" height="600" viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/>
+    </marker>
+  </defs>
+
+  <!-- Main title -->
+  <text x="600" y="38" font-size="24" font-weight="700" text-anchor="middle">Виды манёвра огнём</text>
+
+  <!-- Vertical separators -->
+  <line x1="400" y1="70" x2="400" y2="510" stroke="#aaa" stroke-width="1"/>
+  <line x1="800" y1="70" x2="800" y2="510" stroke="#aaa" stroke-width="1"/>
+
+  <!-- ============ Block 1: СОСРЕДОТОЧЕНИЕ ============ -->
+  <text x="200" y="92" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="1">СОСРЕДОТОЧЕНИЕ ОГНЯ</text>
+  <text x="200" y="113" font-size="12" text-anchor="middle" fill="#555">одновременно по одной важной цели</text>
+
+  <!-- One target Ц in center top -->
+  <circle cx="200" cy="190" r="26" fill="#fdecea" stroke="#b3261e" stroke-width="2.5"/>
+  <text x="200" y="197" font-size="18" font-weight="700" text-anchor="middle" fill="#b3261e">Ц</text>
+
+  <!-- Three O at bottom -->
+  <g>
+    <circle cx="120" cy="430" r="22" fill="#e6f0ff" stroke="#1a4fb8" stroke-width="2.5"/>
+    <text x="120" y="436" font-size="15" font-weight="700" text-anchor="middle" fill="#1a4fb8">О₁</text>
+    <circle cx="200" cy="430" r="22" fill="#e6f0ff" stroke="#1a4fb8" stroke-width="2.5"/>
+    <text x="200" y="436" font-size="15" font-weight="700" text-anchor="middle" fill="#1a4fb8">О₂</text>
+    <circle cx="280" cy="430" r="22" fill="#e6f0ff" stroke="#1a4fb8" stroke-width="2.5"/>
+    <text x="280" y="436" font-size="15" font-weight="700" text-anchor="middle" fill="#1a4fb8">О₃</text>
+  </g>
+
+  <!-- Arrows converging to single Ц -->
+  <g stroke="#111" stroke-width="2" fill="none">
+    <line x1="135" y1="411" x2="185" y2="213" marker-end="url(#arr)"/>
+    <line x1="200" y1="408" x2="200" y2="218" marker-end="url(#arr)"/>
+    <line x1="265" y1="411" x2="215" y2="213" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- ============ Block 2: ПЕРЕНОС ============ -->
+  <text x="600" y="92" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="1">ПЕРЕНОС ОГНЯ</text>
+  <text x="600" y="113" font-size="12" text-anchor="middle" fill="#555">последовательно одной группой</text>
+
+  <!-- Three Ц in row -->
+  <g>
+    <circle cx="510" cy="190" r="26" fill="#fdecea" stroke="#b3261e" stroke-width="2.5"/>
+    <text x="510" y="197" font-size="15" font-weight="700" text-anchor="middle" fill="#b3261e">Ц₁</text>
+    <circle cx="600" cy="190" r="26" fill="#fdecea" stroke="#b3261e" stroke-width="2.5"/>
+    <text x="600" y="197" font-size="15" font-weight="700" text-anchor="middle" fill="#b3261e">Ц₂</text>
+    <circle cx="690" cy="190" r="26" fill="#fdecea" stroke="#b3261e" stroke-width="2.5"/>
+    <text x="690" y="197" font-size="15" font-weight="700" text-anchor="middle" fill="#b3261e">Ц₃</text>
+  </g>
+
+  <!-- Transfer arrows between targets (above) -->
+  <path d="M 533 175 Q 555 145, 577 175" stroke="#b3261e" stroke-width="2" fill="none" marker-end="url(#arr-red)"/>
+  <path d="M 623 175 Q 645 145, 667 175" stroke="#b3261e" stroke-width="2" fill="none" marker-end="url(#arr-red)"/>
+  <text x="555" y="135" font-size="11" text-anchor="middle" fill="#b3261e">перенос</text>
+  <text x="645" y="135" font-size="11" text-anchor="middle" fill="#b3261e">перенос</text>
+
+  <!-- Two O at bottom -->
+  <g>
+    <circle cx="570" cy="430" r="22" fill="#e6f0ff" stroke="#1a4fb8" stroke-width="2.5"/>
+    <text x="570" y="436" font-size="15" font-weight="700" text-anchor="middle" fill="#1a4fb8">О₁</text>
+    <circle cx="630" cy="430" r="22" fill="#e6f0ff" stroke="#1a4fb8" stroke-width="2.5"/>
+    <text x="630" y="436" font-size="15" font-weight="700" text-anchor="middle" fill="#1a4fb8">О₂</text>
+  </g>
+
+  <!-- Arrows from O up to first Ц1 (initial concentration) -->
+  <g stroke="#111" stroke-width="2" fill="none">
+    <line x1="558" y1="411" x2="500" y2="216" marker-end="url(#arr)"/>
+    <line x1="618" y1="411" x2="510" y2="216" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- ============ Block 3: РАСПРЕДЕЛЕНИЕ ============ -->
+  <text x="1000" y="92" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="1">РАСПРЕДЕЛЕНИЕ ОГНЯ</text>
+  <text x="1000" y="113" font-size="12" text-anchor="middle" fill="#555">одновременно по нескольким целям</text>
+
+  <!-- Three Ц -->
+  <g>
+    <circle cx="900" cy="190" r="26" fill="#fdecea" stroke="#b3261e" stroke-width="2.5"/>
+    <text x="900" y="197" font-size="15" font-weight="700" text-anchor="middle" fill="#b3261e">Ц₁</text>
+    <circle cx="1000" cy="190" r="26" fill="#fdecea" stroke="#b3261e" stroke-width="2.5"/>
+    <text x="1000" y="197" font-size="15" font-weight="700" text-anchor="middle" fill="#b3261e">Ц₂</text>
+    <circle cx="1100" cy="190" r="26" fill="#fdecea" stroke="#b3261e" stroke-width="2.5"/>
+    <text x="1100" y="197" font-size="15" font-weight="700" text-anchor="middle" fill="#b3261e">Ц₃</text>
+  </g>
+
+  <!-- Three O directly under -->
+  <g>
+    <circle cx="900" cy="430" r="22" fill="#e6f0ff" stroke="#1a4fb8" stroke-width="2.5"/>
+    <text x="900" y="436" font-size="15" font-weight="700" text-anchor="middle" fill="#1a4fb8">О₁</text>
+    <circle cx="1000" cy="430" r="22" fill="#e6f0ff" stroke="#1a4fb8" stroke-width="2.5"/>
+    <text x="1000" y="436" font-size="15" font-weight="700" text-anchor="middle" fill="#1a4fb8">О₂</text>
+    <circle cx="1100" cy="430" r="22" fill="#e6f0ff" stroke="#1a4fb8" stroke-width="2.5"/>
+    <text x="1100" y="436" font-size="15" font-weight="700" text-anchor="middle" fill="#1a4fb8">О₃</text>
+  </g>
+
+  <!-- Three vertical arrows, no crossing -->
+  <g stroke="#111" stroke-width="2" fill="none">
+    <line x1="900" y1="408" x2="900" y2="218" marker-end="url(#arr)"/>
+    <line x1="1000" y1="408" x2="1000" y2="218" marker-end="url(#arr)"/>
+    <line x1="1100" y1="408" x2="1100" y2="218" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- Legend at bottom -->
+  <g font-size="14" fill="#222">
+    <circle cx="380" cy="555" r="11" fill="#e6f0ff" stroke="#1a4fb8" stroke-width="2"/>
+    <text x="380" y="560" font-size="11" font-weight="700" text-anchor="middle" fill="#1a4fb8">О</text>
+    <text x="400" y="560" text-anchor="start">— огневое средство</text>
+
+    <circle cx="650" cy="555" r="11" fill="#fdecea" stroke="#b3261e" stroke-width="2"/>
+    <text x="650" y="560" font-size="11" font-weight="700" text-anchor="middle" fill="#b3261e">Ц</text>
+    <text x="670" y="560" text-anchor="start">— цель</text>
+  </g>
+</svg>
+</div>
+</body>
+</html>
